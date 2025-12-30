@@ -3,7 +3,6 @@ const {Policy, Illustration} = require('../dbconfig');
 
 const router = express.Router();
 
-// SAVE ILLUSTRATION
 router.post('/save', async (req, res) => {
   try {
     const { policyId, rows } = req.body;

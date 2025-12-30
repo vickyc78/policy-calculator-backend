@@ -1,7 +1,6 @@
 const { completedAge } = require('./validator');
 
 function getRate(type, age) {
-  // simplistic age band example
   const ageAdj = age < 30 ? 0.01 : age < 45 ? 0.005 : -0.005;
   if (type === 'Term') return 0.05 + ageAdj;
   if (type === 'ULIP') return 0.07 + ageAdj;
@@ -35,13 +34,17 @@ function calculate(policy) {
     rows.push({
       year: y,
       age: ageStart + y,
+      annualPremium: baseAnnualPremium, 
       premiumPaidToDate: parseFloat((baseAnnualPremium * y).toFixed(2)),
       accumulatedValue: parseFloat(acc.toFixed(2)),
       projectedBenefit: parseFloat(Math.max(policy.sumAssured, acc).toFixed(2))
     });
   }
 
-  return { illustration: rows };
+  return { 
+    illustration: rows,
+    totalAnnualPremium: baseAnnualPremium 
+  };
 }
 
 module.exports = { calculate };

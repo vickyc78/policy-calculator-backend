@@ -1,11 +1,10 @@
 const express = require('express');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
-const {User} = require('../dbconfig'); // Sequelize model
+const {User} = require('../dbconfig');
 
 const router = express.Router();
 
-// REGISTER
 router.post('/register', async (req, res) => {
   try {
     const { email, password, nameMasked, dobMasked, mobileMasked } = req.body;
@@ -29,7 +28,6 @@ router.post('/register', async (req, res) => {
   }
 });
 
-// LOGIN
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;

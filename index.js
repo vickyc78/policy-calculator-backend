@@ -17,13 +17,11 @@ app.use('/api/auth', authRoutes);
 app.use('/api/policies', verifyToken, policyRoutes);
 app.use('/api/illustrations', illustrationRoutes);
 
-// DB init
 (async () => {
   try {
     await sequelize.authenticate();
     console.log('Connection established.');
 
-    // This will create tables if they don't exist
     await sequelize.sync({ alter: true }); 
     console.log('Tables synced.');
   } catch (err) {
